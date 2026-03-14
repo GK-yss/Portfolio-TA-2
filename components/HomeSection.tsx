@@ -132,7 +132,7 @@ export default function HomeSection() {
       >
         <div className="home-img-wrap">
           <div className="person-backdrop"></div>
-          <img src="/img/profile1.jpg" alt="Phiphatphong Woradee" className="profile-img" />
+          <img src="/img/profile1.png" alt="Phiphatphong Woradee" className="profile-img" />
           <div className="img-glow"></div>
         </div>
       </motion.div>
