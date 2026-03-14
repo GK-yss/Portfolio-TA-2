@@ -394,13 +394,15 @@ body {
 }
 
 .home-img-wrap {
+  position: relative;
   width: 100%;
   aspect-ratio: 1/1; 
   background: transparent;
   isolation: isolate;
-  /* Hardened Mask: ทิ้งส่วนที่ดำสนิทออกไปให้ไกลที่สุด */
-  -webkit-mask-image: radial-gradient(circle at 50% 45%, black 15%, transparent 65%);
-  mask-image: radial-gradient(circle at 50% 45%, black 15%, transparent 65%);
+  /* Double Masking: Combine clip-path and mask-image for absolute edge removal */
+  mask-image: radial-gradient(circle at 50% 45%, black 20%, transparent 65%);
+  -webkit-mask-image: radial-gradient(circle at 50% 45%, black 20%, transparent 65%);
+  clip-path: circle(35% at 50% 45%); 
   transition: all 0.5s ease;
 }
 
@@ -425,12 +427,12 @@ body {
   height: 100%;
   object-fit: contain;
   mix-blend-mode: screen !important;
-  /* Ultimate Contrast: บดขยี้สีเทาเข้มให้เป็นดำมืดสนิท เพื่อความใส 100% บน Vercel */
-  filter: brightness(0.85) contrast(320%) saturate(0.65); 
+  /* Nuclear Contrast: Force everything near-black to absolute zero */
+  filter: brightness(0.9) contrast(350%) saturate(0.6); 
   position: relative;
   z-index: 1;
   transition: all 0.5s ease;
-  will-change: filter;
+  will-change: filter, transform;
 }
 
 .home-img-wrap:hover .profile-img {
