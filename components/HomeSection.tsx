@@ -131,7 +131,6 @@ export default function HomeSection() {
         animate="visible"
       >
         <div className="home-img-wrap">
-          <div className="person-backdrop"></div>
           <img src="/img/profile1.png" alt="Phiphatphong Woradee" className="profile-img" />
           <div className="img-glow"></div>
         </div>

@@ -396,13 +396,11 @@ body {
 .home-img-wrap {
   position: relative;
   width: 100%;
-  aspect-ratio: 1/1; 
+  height: 100%;
   background: transparent;
-  isolation: isolate;
-  /* Double Masking: Combine clip-path and mask-image for absolute edge removal */
-  mask-image: radial-gradient(circle at 50% 45%, black 20%, transparent 65%);
-  -webkit-mask-image: radial-gradient(circle at 50% 45%, black 20%, transparent 65%);
-  clip-path: circle(35% at 50% 45%); 
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
   transition: all 0.5s ease;
 }
 
@@ -411,16 +409,7 @@ body {
 }
 
 .person-backdrop {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 75%;
-  height: 90%;
-  background: #0a0e17; 
-  border-radius: 40% 40% 15% 15%;
-  filter: blur(25px);
-  z-index: 0;
+  display: none; /* Removed as requested: ไม่เอาขอบวงกลม */
 }
 .profile-img {
   width: 100%;
