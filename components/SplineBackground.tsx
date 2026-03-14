@@ -43,7 +43,7 @@ export default function SplineBackground({ sceneUrl, title = "3D Scene", priorit
   // Build Sketchfab embed URL with optimized params for background usage
   const embedUrl = sceneUrl.includes("?")
     ? sceneUrl
-    : `${sceneUrl}?autostart=1&ui_controls=0&ui_infos=0&ui_stop=0&ui_watermark=0&ui_watermark_link=0&ui_hint=0&hint=0&ui_stop=0&ui_animations=0&ui_theme=dark&transparent=1&autospin=0.15&scrollwheel=0&camera=0&preload=1&orbit_constraint_pitch=-0.3&dnt=1`;
+    : `${sceneUrl}?autostart=1&ui_controls=0&ui_infos=0&ui_stop=0&ui_watermark=0&ui_watermark_link=0&ui_hint=0&hint=0&no_hint=1&ui_animations=0&ui_theme=dark&transparent=1&autospin=0.15&scrollwheel=0&camera=0&preload=1&orbit_constraint_pitch=-0.3&dnt=1`;
 
   if (!isClient) {
     return (
