@@ -68,15 +68,19 @@ export default function SplineBackground({ sceneUrl, title = "3D Scene", priorit
         </div>
       )}
       {shouldLoad && (
-        <iframe
-          title={title}
-          src={embedUrl}
-          frameBorder="0"
-          allow="autoplay; fullscreen; xr-spatial-tracking"
-          allowFullScreen
-          className="sketchfab-iframe"
-          onLoad={() => setIsLoading(false)}
-        />
+        <>
+          <iframe
+            title={title}
+            src={embedUrl}
+            frameBorder="0"
+            allow="autoplay; fullscreen; xr-spatial-tracking"
+            allowFullScreen
+            className="sketchfab-iframe"
+            onLoad={() => setIsLoading(false)}
+          />
+          {/* Fail-safe blocker for stubborn UI hints */}
+          <div className="scene-blocker" />
+        </>
       )}
     </div>
   );
