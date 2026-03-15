@@ -2,12 +2,12 @@
 
 import { useState, useEffect } from "react";
 import { Fuel, Menu, X } from "lucide-react";
+import { motion } from "framer-motion";
 
 interface NavbarProps {
   activeSection: string;
   onNavigate: (section: string) => void;
 }
-
 const navItems = [
   { id: "Home", label: "หน้าแรก" },
   { id: "About", label: "เกี่ยวกับ" },
@@ -48,17 +48,27 @@ export default function Navbar({ activeSection, onNavigate }: NavbarProps) {
       <nav className="pill-nav">
         <div className="pill-container" suppressHydrationWarning>
           {navItems.map((item) => (
-            <a
+            <motion.a
               key={item.id}
               href={`#${item.id}`}
-              className={`pill-btn ${activeSection === item.id ? "active" : ""}`}
+              className={`relative pill-btn ${activeSection === item.id ? "active" : ""}`}
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate(item.id);
               }}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
             >
+              {activeSection === item.id && (
+                <motion.div
+                  layoutId="activePillIndicator"
+                  className="absolute inset-0 bg-[#f59e0b]/20 rounded-[10px]"
+                  style={{ zIndex: -1 }}
+                  transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                />
+              )}
               {item.label}
-            </a>
+            </motion.a>
           ))}
           <svg
             className="pill-outline"

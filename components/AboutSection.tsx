@@ -1,25 +1,17 @@
 "use client";
 
 import { portfolioData } from "@/data/portfolio";
-import { Award } from "lucide-react";
 import { motion, Variants } from "framer-motion";
+import Image from "next/image";
 
 export default function AboutSection() {
   const { about } = portfolioData;
 
-  const fadeInScale: Variants = {
-    hidden: { opacity: 0, scale: 0.9 },
-    visible: { 
-      opacity: 1, 
-      scale: 1,
-      transition: { duration: 0.8, ease: "easeOut" }
-    }
-  };
 
   const slideInLeft: Variants = {
     hidden: { x: -50, opacity: 0 },
-    visible: { 
-      x: 0, 
+    visible: {
+      x: 0,
       opacity: 1,
       transition: { duration: 0.8, ease: "easeOut" }
     }
@@ -27,8 +19,8 @@ export default function AboutSection() {
 
   const slideInRight: Variants = {
     hidden: { x: 50, opacity: 0 },
-    visible: { 
-      x: 0, 
+    visible: {
+      x: 0,
       opacity: 1,
       transition: { duration: 0.8, ease: "easeOut", delay: 0.2 }
     }
@@ -43,7 +35,7 @@ export default function AboutSection() {
           </svg>
         </div>
 
-        <motion.div 
+        <motion.div
           className="about-img"
           variants={slideInLeft}
           initial="hidden"
@@ -52,11 +44,11 @@ export default function AboutSection() {
         >
           <div className="about-img-wrap">
             <div className="person-backdrop-about"></div>
-            <img src="/img/avathar.png" alt="Phiphatphong Woradee Avatar" className="about-avatar" />
+            <Image src="/img/avathar.png" alt="Phiphatphong Woradee Avatar" className="about-avatar" width={600} height={600} />
           </div>
         </motion.div>
 
-        <motion.div 
+        <motion.div
           className="about-text"
           variants={slideInRight}
           initial="hidden"

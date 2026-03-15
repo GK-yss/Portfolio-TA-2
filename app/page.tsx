@@ -19,12 +19,11 @@ const SplineBackground = dynamic(
 
 export default function Home() {
   const [activeSection, setActiveSection] = useState("Home");
-  const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
       const sections = ["Home", "About", "Skills", "Projects", "Experience", "Contact"];
-      
+
       for (const section of sections) {
         const element = document.getElementById(section);
         if (element) {
@@ -36,7 +35,7 @@ export default function Home() {
         }
       }
 
-      setIsScrolled(window.scrollY > 50);
+      // setActiveSection logic above
     };
 
     window.addEventListener("scroll", handleScroll);
@@ -54,7 +53,7 @@ export default function Home() {
     <>
       <SectionIndicator activeSection={activeSection} />
       <Navbar activeSection={activeSection} onNavigate={handleNavigate} />
-      
+
       {/* Hero Section with its own background */}
       <div style={{ position: 'relative', overflow: 'hidden' }}>
         <SplineBackground

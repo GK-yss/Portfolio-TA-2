@@ -60,9 +60,11 @@ body {
   background: var(--color-bg);
   font-family: 'Prompt', sans-serif;
   overflow-x: hidden;
-  line-height: 1.7; /* Comfortable leading for Thai */
+  line-height: 1.7;
+  /* Comfortable leading for Thai */
   letter-spacing: 0.015em;
-  word-wrap: break-word; /* Proper word wrapping for Thai */
+  word-wrap: break-word;
+  /* Proper word wrapping for Thai */
   overflow-wrap: break-word;
 }
 
@@ -91,9 +93,11 @@ body {
   content: '';
   position: absolute;
   inset: 0;
-  background: rgba(10, 14, 23, 0.4); /* Darker overlay to blend hint */
+  background: rgba(10, 14, 23, 0.4);
+  /* Darker overlay to blend hint */
   z-index: 5;
-  pointer-events: auto !important; /* Force intercept all mouse events */
+  pointer-events: auto !important;
+  /* Force intercept all mouse events */
 }
 
 .scene-bg .sketchfab-iframe {
@@ -105,7 +109,8 @@ body {
   transform: translate(-50%, -50%);
   border: none;
   opacity: 0.5;
-  pointer-events: none !important; /* Force block all interactions */
+  pointer-events: none !important;
+  /* Force block all interactions */
   filter: brightness(0.8) saturate(1.1);
   z-index: 0;
 }
@@ -148,7 +153,9 @@ body {
 }
 
 @keyframes spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .section-indicator {
@@ -297,32 +304,32 @@ body {
   stroke-dasharray: 0;
 }
 
-.pill-btn:nth-child(1):hover ~ .pill-outline .pill-rect {
+.pill-btn:nth-child(1):hover~.pill-outline .pill-rect {
   stroke-dashoffset: 0;
   stroke-dasharray: 0 0.8 7 77.3 7 7.9;
 }
 
-.pill-btn:nth-child(2):hover ~ .pill-outline .pill-rect {
+.pill-btn:nth-child(2):hover~.pill-outline .pill-rect {
   stroke-dashoffset: 0;
   stroke-dasharray: 0 9.4 7 60.1 7 16.5;
 }
 
-.pill-btn:nth-child(3):hover ~ .pill-outline .pill-rect {
+.pill-btn:nth-child(3):hover~.pill-outline .pill-rect {
   stroke-dashoffset: 0;
   stroke-dasharray: 0 17.9 7 43 7 25.1;
 }
 
-.pill-btn:nth-child(4):hover ~ .pill-outline .pill-rect {
+.pill-btn:nth-child(4):hover~.pill-outline .pill-rect {
   stroke-dashoffset: 0;
   stroke-dasharray: 0 26.5 7 25.9 7 33.6;
 }
 
-.pill-btn:nth-child(5):hover ~ .pill-outline .pill-rect {
+.pill-btn:nth-child(5):hover~.pill-outline .pill-rect {
   stroke-dashoffset: 0;
   stroke-dasharray: 0 35.1 7 8.7 7 42.2;
 }
 
-.pill-btn:hover ~ .pill-outline .pill-rect {
+.pill-btn:hover~.pill-outline .pill-rect {
   stroke-dashoffset: 0;
   stroke-dasharray: 0 0 10 40 10 40;
   transition: 0.5s !important;
@@ -416,7 +423,8 @@ body {
   justify-content: space-between;
   padding: 0px 8% 0;
   z-index: 1;
-  overflow: hidden; /* Ensure 3D doesn't spill */
+  overflow: hidden;
+  /* Ensure 3D doesn't spill */
 }
 
 .home-img {
@@ -445,36 +453,40 @@ body {
 }
 
 .person-backdrop {
-  display: none; /* Removed as requested: ไม่เอาขอบวงกลม */
+  display: none;
+  /* Removed as requested: ไม่เอาขอบวงกลม */
 }
+
 .profile-img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  /* Refining Aesthetics: Lower lighting and smooth edges */
-  filter: brightness(0.8) contrast(1.1) saturate(0.85) drop-shadow(0 0 15px rgba(0, 0, 0, 0.5)); 
+  /* Refining Aesthetics: 3D Depth, lighting and smooth edges */
+  filter: brightness(1.05) contrast(1.15) saturate(1.1) drop-shadow(0 20px 25px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 10px rgba(245, 158, 11, 0.15));
   -webkit-mask-image: linear-gradient(to bottom, black 85%, transparent 100%);
   mask-image: linear-gradient(to bottom, black 85%, transparent 100%);
   position: relative;
   z-index: 1;
-  transition: all 0.5s ease;
+  transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 .home-img-wrap:hover .profile-img {
-  filter: brightness(0.9) contrast(150%) saturate(1);
+  filter: brightness(1.15) contrast(1.2) saturate(1.2) drop-shadow(0 30px 40px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 20px rgba(245, 158, 11, 0.3));
+  transform: scale(1.03) translateY(-10px);
 }
 
 .img-glow {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 50% 45%, rgba(245, 158, 11, 0.4), transparent 70%);
+  background: radial-gradient(circle at 45% 45%, rgba(245, 158, 11, 0.4), transparent 60%);
   pointer-events: none;
-  opacity: 0.3;
-  transition: opacity 0.5s ease;
+  opacity: 0.4;
+  transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 .home-img-wrap:hover .img-glow {
-  opacity: 0.8;
+  opacity: 0.9;
+  background: radial-gradient(circle at 45% 45%, rgba(245, 158, 11, 0.6), transparent 65%);
 }
 
 .home::before {
@@ -482,7 +494,7 @@ body {
   position: absolute;
   inset: 0;
   background: radial-gradient(ellipse at 20% 50%, rgba(245, 158, 11, 0.05) 0%, transparent 60%),
-      radial-gradient(ellipse at 80% 80%, rgba(34, 211, 238, 0.03) 0%, transparent 50%);
+    radial-gradient(ellipse at 80% 80%, rgba(34, 211, 238, 0.03) 0%, transparent 50%);
   z-index: -1;
 }
 
@@ -545,8 +557,16 @@ body {
 }
 
 @keyframes blink {
-  0%, 50% { opacity: 1; }
-  51%, 100% { opacity: 0; }
+
+  0%,
+  50% {
+    opacity: 1;
+  }
+
+  51%,
+  100% {
+    opacity: 0;
+  }
 }
 
 .home-sci a {
@@ -660,7 +680,8 @@ body {
 }
 
 .about {
-  background: #0a0e17; /* Solid background to prevent overlapping backgrounds */
+  background: #0a0e17;
+  /* Solid background to prevent overlapping backgrounds */
   color: #e5e7eb;
   display: grid;
   grid-template-columns: repeat(2, 0.5fr);
@@ -704,7 +725,7 @@ body {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  mix-blend-mode: screen; 
+  mix-blend-mode: screen;
   filter: contrast(105%) brightness(105%) saturate(1.1);
   position: relative;
   z-index: 1;
@@ -718,7 +739,7 @@ body {
   transform: translate(-50%, -40%);
   width: 65%;
   height: 80%;
-  background: #0a0e17; 
+  background: #0a0e17;
   border-radius: 40% 40% 20% 20%;
   filter: blur(15px);
   z-index: 0;
@@ -736,7 +757,9 @@ body {
 }
 
 @keyframes rotateGlow {
-  100% { transform: rotate(360deg); }
+  100% {
+    transform: rotate(360deg);
+  }
 }
 
 .about-text {
@@ -762,7 +785,8 @@ body {
   font-size: 16px;
   line-height: 1.9;
   margin-bottom: 2rem;
-  text-align: left; /* Better for Thai */
+  text-align: left;
+  /* Better for Thai */
 }
 
 .about-text p strong {
@@ -822,7 +846,8 @@ body {
 }
 
 .custom-shape-divider-bottom .shape-fill {
-  fill: #111827; /* Transition down into the next section */
+  fill: #111827;
+  /* Transition down into the next section */
 }
 
 #Skills {
@@ -831,7 +856,8 @@ body {
   padding-bottom: 4rem;
   position: relative;
   z-index: 5;
-  overflow: hidden; /* Ensure 3D doesn't spill */
+  overflow: hidden;
+  /* Ensure 3D doesn't spill */
 }
 
 .subtitle {
@@ -922,7 +948,8 @@ body {
 
 .prj {
   padding-top: 5rem;
-  background: #0a0e17; /* Solid background to end the 3D model */
+  background: #0a0e17;
+  /* Solid background to end the 3D model */
   position: relative;
   z-index: 10;
   padding-bottom: 3rem;
@@ -1612,7 +1639,8 @@ body {
   bottom: 0;
   left: 0;
   width: 100%;
-  height: 120px; /* Increased height to ensure coverage */
+  height: 120px;
+  /* Increased height to ensure coverage */
   /* Stronger gradient: Start with solid color at the bottom */
   background: linear-gradient(to top, #0a0e17 80%, transparent);
   pointer-events: none;
@@ -1705,10 +1733,87 @@ body {
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
     @apply bg-background text-foreground;
   }
+
   html {
     @apply font-sans;
   }
+}
+
+/* =========================================
+   UIVERSE EFFECTS
+   ========================================= */
+
+/* 1. Liquid Fill Button */
+.liquid-btn {
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+  color: #f59e0b;
+  border: 1px solid rgba(245, 158, 11, 0.5);
+  transition: color 0.4s ease;
+  z-index: 1;
+}
+
+.liquid-btn::before {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  z-index: -1;
+  border-radius: 50% 50% 0 0;
+  transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.liquid-btn:hover {
+  color: #0a0e17 !important;
+  box-shadow: 0 0 30px rgba(245, 158, 11, 0.4);
+}
+
+.liquid-btn:hover::before {
+  top: 0;
+  border-radius: 0;
+}
+
+.liquid-btn .lucide {
+  position: relative;
+  z-index: 2;
+}
+
+/* 2. Mouse-Tracking Glowing Cards */
+.glow-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.glow-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(800px circle at var(--mouse-x, -500px) var(--mouse-y, -500px),
+      rgba(245, 158, 11, 0.08),
+      transparent 40%);
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.glow-card:hover::before {
+  opacity: 1;
+}
+
+/* Ensure contents of glow-card stay above the glow */
+.glow-card>* {
+  position: relative;
+  z-index: 1;
 }

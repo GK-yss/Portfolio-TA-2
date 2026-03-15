@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Mail, Phone, Factory, Download } from "lucide-react";
 import { motion, Variants } from "framer-motion";
 import { portfolioData } from "@/data/portfolio";
+import Image from "next/image";
 
 export default function HomeSection() {
   const [typedText, setTypedText] = useState("");
@@ -100,21 +101,21 @@ export default function HomeSection() {
         </motion.h4>
 
         <motion.div className="home-sci" variants={itemVariants}>
-          <a href={`mailto:${personal.email}`} title="Email">
+          <motion.a href={`mailto:${personal.email}`} title="Email" whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }}>
             <Mail size={20} />
-          </a>
-          <a href={`https://line.me/ti/p/~${personal.lineId}`} target="_blank" title="LINE">
+          </motion.a>
+          <motion.a href={`https://line.me/ti/p/~${personal.lineId}`} target="_blank" title="LINE" whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }}>
             <span className="line-icon">LINE</span>
-          </a>
-          <a href={`tel:${personal.phone}`} title="Phone">
+          </motion.a>
+          <motion.a href={`tel:${personal.phone}`} title="Phone" whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }}>
             <Phone size={20} />
-          </a>
+          </motion.a>
         </motion.div>
 
         <motion.a
-          href={personal.resumePath}
+          href="/resume"
           target="_blank"
-          className="btn-box"
+          className="btn-box liquid-btn"
           variants={itemVariants}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
@@ -124,14 +125,14 @@ export default function HomeSection() {
         </motion.a>
       </motion.div>
 
-      <motion.div 
+      <motion.div
         className="home-img"
         variants={imageVariants}
         initial="hidden"
         animate="visible"
       >
         <div className="home-img-wrap">
-          <img src="/img/profile1.png" alt="Phiphatphong Woradee" className="profile-img" />
+          <Image src="/img/profile1.png" alt="Phiphatphong Woradee" className="profile-img" width={800} height={800} priority />
           <div className="img-glow"></div>
         </div>
       </motion.div>
@@ -146,8 +147,8 @@ export default function HomeSection() {
           <Factory size={24} />
         </div>
         <div className="scene-label-text">
-          <span className="scene-label-title" id="sceneLabelTitle">TANK FARM</span>
-          <span className="scene-label-sub">ฟาร์มถังบรรจุน้ำมัน</span>
+          <span className="scene-label-title" id="sceneLabelTitle">Loading Rack</span>
+          <span className="scene-label-sub">เจ้าพนักงานปฏิบัติการ</span>
         </div>
       </motion.div>
     </section>

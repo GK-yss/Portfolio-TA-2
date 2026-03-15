@@ -26,11 +26,11 @@ export default function SkillsSection() {
 
   const categoryVariants: Variants = {
     hidden: { opacity: 0, y: 30 },
-    visible: { 
-      opacity: 1, 
+    visible: {
+      opacity: 1,
       y: 0,
-      transition: { 
-        duration: 0.6, 
+      transition: {
+        duration: 0.6,
         staggerChildren: 0.1,
         delayChildren: 0.2
       }
@@ -39,8 +39,8 @@ export default function SkillsSection() {
 
   const skillItemVariants: Variants = {
     hidden: { opacity: 0, scale: 0.8 },
-    visible: { 
-      opacity: 1, 
+    visible: {
+      opacity: 1,
       scale: 1,
       transition: { duration: 0.4 }
     }
@@ -48,7 +48,7 @@ export default function SkillsSection() {
 
   return (
     <section id="Skills">
-      <motion.h1 
+      <motion.h1
         className="subtitle"
         initial={{ opacity: 0, y: -20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -59,10 +59,10 @@ export default function SkillsSection() {
 
       {skills.map((category, catIndex) => {
         const Icon = iconMap[category.icon] || Wrench;
-        
+
         return (
-          <motion.div 
-            key={catIndex} 
+          <motion.div
+            key={catIndex}
             className="skill-category"
             variants={categoryVariants}
             initial="hidden"
@@ -73,17 +73,24 @@ export default function SkillsSection() {
               <Icon size={24} />
               <h3>{category.category}</h3>
             </div>
-            
+
             <div className="skills-container">
               {category.skills.map((skill, skillIndex) => (
-                <motion.div 
-                  key={skillIndex} 
-                  className="skill-box"
+                <motion.div
+                  key={skillIndex}
+                  className="skill-box glow-card"
                   variants={skillItemVariants}
-                  whileHover={{ 
-                    scale: 1.05, 
+                  whileHover={{
+                    scale: 1.05,
                     backgroundColor: "rgba(245, 158, 11, 0.15)",
                     boxShadow: "0 0 20px rgba(245, 158, 11, 0.2)"
+                  }}
+                  onMouseMove={(e) => {
+                    const rect = e.currentTarget.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    e.currentTarget.style.setProperty("--mouse-x", `${x}px`);
+                    e.currentTarget.style.setProperty("--mouse-y", `${y}px`);
                   }}
                 >
                   <Icon size={24} className="skill-icon" />

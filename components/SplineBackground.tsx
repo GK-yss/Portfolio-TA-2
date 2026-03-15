@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { motion } from "framer-motion";
 
 interface SceneBackgroundProps {
   sceneUrl: string;
@@ -15,6 +16,7 @@ export default function SplineBackground({ sceneUrl, title = "3D Scene", priorit
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setIsClient(true);
   }, []);
 
@@ -42,8 +44,8 @@ export default function SplineBackground({ sceneUrl, title = "3D Scene", priorit
 
   // Refined parameter merging to ensure UI hints are ALWAYS hidden
   const baseParams = "autostart=1&ui_controls=0&ui_infos=0&ui_stop=0&ui_watermark=0&ui_watermark_link=0&ui_hint=0&hint=0&no_hint=1&ui_animations=0&ui_theme=dark&transparent=1&autospin=0.15&scrollwheel=0&camera=0&preload=1&orbit_constraint_pitch=-0.3&dnt=1";
-  const embedUrl = sceneUrl.includes("?") 
-    ? `${sceneUrl}&${baseParams}` 
+  const embedUrl = sceneUrl.includes("?")
+    ? `${sceneUrl}&${baseParams}`
     : `${sceneUrl}?${baseParams}`;
 
   if (!isClient) {
@@ -59,7 +61,7 @@ export default function SplineBackground({ sceneUrl, title = "3D Scene", priorit
 
   return (
     <div className="scene-bg" ref={containerRef}>
-      {isLoading && (
+      {isLoading && shouldLoad && (
         <div className="spline-loader">
           <div className="loader-inner">
             <div className="loader-spinner" />
@@ -68,7 +70,11 @@ export default function SplineBackground({ sceneUrl, title = "3D Scene", priorit
         </div>
       )}
       {shouldLoad && (
-        <>
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 2.5, ease: "easeOut" }}
+        >
           <iframe
             title={title}
             src={embedUrl}
@@ -80,7 +86,7 @@ export default function SplineBackground({ sceneUrl, title = "3D Scene", priorit
           />
           {/* Fail-safe blocker for stubborn UI hints */}
           <div className="scene-blocker" />
-        </>
+        </motion.div>
       )}
     </div>
   );

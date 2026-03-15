@@ -24,8 +24,8 @@ export default function ContactSection() {
 
   const itemVariants: Variants = {
     hidden: { opacity: 0, y: 20 },
-    visible: { 
-      opacity: 1, 
+    visible: {
+      opacity: 1,
       y: 0,
       transition: { duration: 0.5 }
     }
@@ -51,8 +51,8 @@ export default function ContactSection() {
           >
             พร้อมรับโอกาสใหม่ๆ เสมอ
           </motion.h4>
-          
-          <motion.div 
+
+          <motion.div
             className="contact-list"
             variants={containerVariants}
             initial="hidden"
@@ -73,26 +73,26 @@ export default function ContactSection() {
             </motion.li>
           </motion.div>
 
-          <motion.div 
+          <motion.div
             className="contact-icons"
             initial={{ opacity: 0, scale: 0.8 }}
             whileInView={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.5 }}
             viewport={{ once: true }}
           >
-            <a href={`mailto:${personal.email}`} title="Email">
+            <motion.a href={`mailto:${personal.email}`} title="Email" whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }}>
               <Mail size={20} />
-            </a>
-            <a href={`https://line.me/ti/p/~${personal.lineId}`} target="_blank" title="LINE">
+            </motion.a>
+            <motion.a href={`https://line.me/ti/p/~${personal.lineId}`} target="_blank" title="LINE" whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }}>
               <span className="line-icon">LINE</span>
-            </a>
-            <a href={`tel:${personal.phone}`} title="Phone">
+            </motion.a>
+            <motion.a href={`tel:${personal.phone}`} title="Phone" whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }}>
               <Phone size={20} />
-            </a>
+            </motion.a>
           </motion.div>
         </center>
 
-        <motion.div 
+        <motion.div
           className="personal-info"
           variants={containerVariants}
           initial="hidden"
@@ -117,8 +117,8 @@ export default function ContactSection() {
         </div>
       </div>
 
-      <motion.a 
-        href="#Home" 
+      <motion.a
+        href="#Home"
         className="top"
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.9 }}

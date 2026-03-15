@@ -9,8 +9,8 @@ export default function ExperienceSection() {
 
   const cardVariants: Variants = {
     hidden: { opacity: 0, scale: 0.95 },
-    visible: { 
-      opacity: 1, 
+    visible: {
+      opacity: 1,
       scale: 1,
       transition: { duration: 0.6 }
     }
@@ -27,7 +27,7 @@ export default function ExperienceSection() {
           ประสบการณ์<span>ทำงาน</span>
         </motion.h2>
 
-        <motion.div 
+        <motion.div
           className="exp-position"
           initial={{ opacity: 0, x: -30 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -48,8 +48,8 @@ export default function ExperienceSection() {
         <div className="separator" />
 
         {experience.responsibilities.map((resp, index) => (
-          <motion.div 
-            key={index} 
+          <motion.div
+            key={index}
             className={`project ${index % 2 === 0 ? "project1" : "project2"}`}
             initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -78,12 +78,14 @@ export default function ExperienceSection() {
       </div>
 
       <div className="edu-cert-section">
-        <motion.div 
+        <motion.div
           className="edu-card"
           variants={cardVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
+          whileHover={{ y: -5, boxShadow: "0 10px 30px rgba(245, 158, 11, 0.2)" }}
+          whileTap={{ scale: 0.98 }}
         >
           <div className="edu-card-icon">
             <GraduationCap size={32} />
@@ -96,13 +98,15 @@ export default function ExperienceSection() {
 
         <div className="cert-cards">
           {certificates.map((cert, index) => (
-            <motion.div 
-              key={index} 
+            <motion.div
+              key={index}
               className="cert-card"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.15 }}
               viewport={{ once: true }}
+              whileHover={{ y: -5, scale: 1.02, boxShadow: "0 10px 30px rgba(245, 158, 11, 0.2)" }}
+              whileTap={{ scale: 0.98 }}
             >
               {index === 0 && <Flame size={24} />}
               {index === 1 && <Heart size={24} />}

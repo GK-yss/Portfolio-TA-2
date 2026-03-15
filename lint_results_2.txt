@@ -1,0 +1,12 @@
+
+> next-portfolio@0.1.0 lint
+> eslint
+
+
+D:\next-portfolio\.agents\skills\writing-skills\render-graphs.js
+  16:12  error  A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+  17:14  error  A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+  18:22  error  A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+
+โ– 3 problems (3 errors, 0 warnings)
+
