@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "skills": {
+    "better-auth-best-practices": {
+      "source": "C:\\Users\\VCB\\AppData\\Local\\Temp\\better-auth-skills\\skills-main",
+      "sourceType": "local",
+      "computedHash": "a4c830509e85557b59339d8d93a4e243e9e59c686e7678854d39230e12c2a6dc"
+    },
+    "git-commit": {
+      "source": "C:\\Users\\VCB\\AppData\\Local\\Temp\\awesome-copilot\\awesome-copilot-main",
+      "sourceType": "local",
+      "computedHash": "2607fc60629b82b257136dd2a7a373f0a4466c0b49df7746d845d59313c99b21"
+    },
+    "remotion-best-practices": {
+      "source": "C:\\Users\\VCB\\AppData\\Local\\Temp\\remotion-skills\\skills-main",
+      "sourceType": "local",
+      "computedHash": "d477306d6b7a3afd7e4e8893203791a1d6ec268b8e0b13a2552bf2ddfac32ecf"
+    },
+    "subagent-driven-development": {
+      "source": "C:\\Users\\VCB\\AppData\\Local\\Temp\\superpowers\\superpowers-main",
+      "sourceType": "local",
+      "computedHash": "a197f8e5fba5ea59013e1adbaa90dd42db35de8f074feca200c8038de584a83b"
+    },
+    "supabase-postgres-best-practices": {
+      "source": "C:\\Users\\VCB\\AppData\\Local\\Temp\\supabase-skills\\agent-skills-main",
+      "sourceType": "local",
+      "computedHash": "936717d986a7e1b117f756dce7569c2ac9099b3ad8be865543b383fea3a2cd1b"
+    },
+    "template-skill": {
+      "source": "C:\\Users\\VCB\\AppData\\Local\\Temp\\anthropics-skills\\skills-main",
+      "sourceType": "local",
+      "computedHash": "38c88f722b574a922311d334a70c2008a2a5b896f06eaa75516d716e5725b26f"
+    },
+    "use-dom": {
+      "source": "C:\\Users\\VCB\\AppData\\Local\\Temp\\expo-skills\\skills-main",
+      "sourceType": "local",
+      "computedHash": "8eca0e229f16e3499e5dbf791a79f5a5cba1e98b4af88ca495c903930d7f1ba0"
+    },
+    "vercel-react-best-practices": {
+      "source": "C:\\Users\\VCB\\AppData\\Local\\Temp\\agent-skills\\agent-skills-main",
+      "sourceType": "local",
+      "computedHash": "09582e6c16deb588cfdad3a6b77d85cec63529e7f01fcabd9c5bd2afb03b70b0"
+    },
+    "workflow-automation": {
+      "source": "C:\\Users\\VCB\\AppData\\Local\\Temp\\supercent-skills\\skills-template-main",
+      "sourceType": "local",
+      "computedHash": "fca71b96f0070be7c89412ae05df0ca3e8457980e2e6494de5d61a05a2e9245d"
+    },
+    "writing-skills": {
+      "source": "C:\\Users\\VCB\\AppData\\Local\\Temp\\superpowers\\superpowers-main",
+      "sourceType": "local",
+      "computedHash": "7cd0c064b5a62ffdc9cfff539a7b4d8d4a7792c8f0d544436bea021f08632e7b"
+    }
+  }
+}
